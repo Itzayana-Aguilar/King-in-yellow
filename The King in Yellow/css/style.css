@@ -1,0 +1,430 @@
+.book-cover .title h1 {
+    opacity: 0;
+    animation: fade-in-title 2s ease-in-out forwards;
+    animation-delay: 0.2s;
+}
+
+@keyframes fade-in-title {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.book-cover .title h2,
+.magic-trail,
+.cover-image {
+    opacity: 0;
+    animation: fade-in-full 1.2s ease-in-out forwards;
+    animation-delay: 2.2s;
+}
+
+@keyframes fade-in-full {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+body {
+    background: #222;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: 'Metal Mania', cursive;
+    text-align: center;
+}
+
+.wing-img {
+    max-width: 10%;
+    max-height: 10%;
+    transform-origin: left center;
+    animation: wing-flap 5s ease-in-out infinite;
+    position: relative;
+}
+
+.book-cover {
+    width: 400px;
+    height: 600px;
+    background: #000;
+    margin: 40px auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+@font-face {
+    font-family: 'Metal Mania';
+    src: url('../fonts/Metal_Mania/MetalMania-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+.book-cover .title h1 {
+    font-size: 320%;
+    position: relative;
+    z-index: 100;
+    transition: font-family 0.3s;
+    -webkit-text-stroke: 0.5px black;
+}
+
+
+.cover-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-left: 0;
+    align-items: center;
+    height: 60%;
+    width: 100%;
+    margin-top: -50px;
+}
+
+.book-cover .cover-image img {
+    max-width: 60%;
+    max-height: 60%;
+    display: block;
+    position: relative;
+}
+
+.book-cover .title h2 {
+    position: absolute;
+    left: 20px;
+    bottom: 24px;
+    margin: 0;
+    font-size: 1.5em;
+    text-align: left;
+    -webkit-text-stroke: 0.5px black;
+}
+
+
+.magic-trail {
+    position: absolute;
+    left: 50px;
+    top: 350px;
+    width: 230px;
+    height: 160px;
+    pointer-events: none;
+    z-index: 3;
+    overflow: visible;
+}
+
+.trail-line {
+    position: absolute;
+    border-bottom: 3px dotted #d6b33d;
+    border-radius: 50%;
+    opacity: 1;
+}
+
+.line1 {
+    width: 100px;
+    height: 60px;
+    left: 58px;
+    top: 13px;
+    transform: rotate(-20deg);
+    animation: trail-move 3s linear infinite;
+}
+     
+
+.line2 {
+    width: 130px;
+    height: 90px;
+    left: 22px;
+    top: 15px;
+    transform: rotate(-20deg);
+    animation: trail-move2 3s linear infinite;
+}
+
+.line3 {
+    width: 110px;
+    height: 95px;
+    left: 40px;
+    top: -5px;
+    transform: rotate(-20deg);
+    animation: trail-move3 3s linear infinite;
+}
+
+
+@keyframes trail-move {
+    0% {
+        opacity: 1;
+        transform: rotate(-30deg) translateX(0);
+    }
+
+    70% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(-30deg) translateX(25px);
+    }
+}
+
+@keyframes trail-move2 {
+    0% {
+        opacity: 1;
+        transform: rotate(-10deg) translateX(0);
+    }
+
+    70% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(-10deg) translateX(25px);
+    }
+
+
+}
+
+@keyframes trail-move3 {
+    0% {
+        opacity: 1;
+        transform: rotate(-10deg) translateX(0);
+    }
+
+    70% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(-10deg) translateX(25px);
+    }
+}
+
+.book-cover .title:hover ~ .magic-trail {
+    display: none !important;
+}
+.book-cover .title:hover h1 .scatter-up {
+    display: inline-block;
+    animation: scatter-up 0.7s infinite alternate;
+}
+.book-cover .title:hover h1 .scatter-down {
+    display: inline-block;
+    animation: scatter-down 0.7s infinite alternate;
+}
+.book-cover .title:hover h1 .scatter-side {
+    display: inline-block;
+    animation: scatter-side 0.7s infinite alternate;
+}
+.book-cover .title:hover h1 .shake.scatter-up {
+    animation: shake-vertical 0.25s infinite cubic-bezier(.68,-0.55,.27,1.55), scatter-up 0.7s infinite alternate;
+}
+.book-cover .title:hover h1 .shake.scatter-down {
+    animation: shake-vertical 0.25s infinite cubic-bezier(.68,-0.55,.27,1.55), scatter-down 0.7s infinite alternate;
+}
+.book-cover .title:hover h1 .shake.scatter-side {
+    animation: shake-vertical 0.25s infinite cubic-bezier(.68,-0.55,.27,1.55), scatter-side 0.7s infinite alternate;
+}
+
+@keyframes scatter-up {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-30px); }
+}
+@keyframes scatter-down {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(30px); }
+}
+@keyframes scatter-side {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(25px); }
+}
+.book-cover .title:hover h1 {
+     opacity: 1;
+    animation: letter-spacing-expand 0.5s forwards;
+}
+
+@keyframes letter-spacing-expand {
+    0% { letter-spacing: normal; }
+    100% { letter-spacing: 0.35em; }
+}
+.book-cover .title:hover h1 .shake {
+    display: inline-block;
+    animation: shake-vertical 0.25s infinite cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+@keyframes shake-vertical {
+    0% { transform: translateY(0); }
+    20% { transform: translateY(-12px); }
+    40% { transform: translateY(12px); }
+    60% { transform: translateY(-14px); }
+    80% { transform: translateY(14px); }
+    100% { transform: translateY(0); }
+}
+.broom-img {
+    position: absolute;
+    left: 90px;
+    top: 220px;
+    width: 90px;
+    height: 170px;
+    z-index: 2;
+    animation:
+        body-bounce 3.3s ease-in-out infinite,
+        fade-in-broom 1.2s ease-in-out forwards;
+    animation-delay: 0s, 2.2s;
+    opacity: 0;
+    transition: filter 0.3s, opacity 0.3s;
+}
+
+@keyframes fade-in-broom {
+    from { opacity: 0; }
+    to { opacity: 0.9; }
+}
+
+.book-cover .title:hover ~ .broom-img {
+    opacity: 0.9;
+    filter: blur(12px);
+}
+.body-main-img {
+    display: block;
+    max-width: 60%;
+    max-height: 60%;
+    margin: 0;
+    position: static;
+    
+}
+
+.book-cover .title:hover ~ .cover-image .body2-img {
+    display: none !important;
+}
+
+.book-cover .title:hover ~ .cover-image .body-main-img {
+    display: block !important;
+    
+}
+
+
+.body-img {
+    z-index: 2;
+    transition: filter 0.3s;
+    position: relative;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    animation: body-bounce 5s ease-in-out infinite;
+}
+
+@keyframes body-bounce {
+
+    0% { transform:translateY(-2px); }
+    25% { transform:  translateY(-15px); }
+    50%  { transform: translateY(-2px); }
+    75%  { transform: translateY(-15px); }
+    100% { transform:  translateY(-2px); }
+}
+.wing-img {
+    transition: filter 0.3s;
+    max-width: 10%;
+    max-height: 10%;
+    transform-origin: left center;
+    animation: wing-flap 5s ease-in-out infinite;
+    position: relative;
+    
+}
+
+.swirl-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 390px;
+    pointer-events: none;
+    opacity: 0;
+    transition: filter 0.3s, opacity 0.3s;
+    z-index: 1;
+    animation: fade-in-swirl 1.2s ease-in-out forwards;
+    animation-delay: 2.2s;
+}
+
+@keyframes fade-in-swirl {
+    from { opacity: 0; }
+    to { opacity: 0.45; }
+}
+
+.wing-left {
+     margin-right: 10px;
+}
+
+.wing-right {
+    margin-left: -10px;
+    position: absolute;
+    right: 40px;
+    transform: translateY(-50%);
+    max-width: 10%;
+    max-height: 10%;
+    z-index: 2;
+}
+
+.wing-img2.wing-left {
+    position: absolute;
+    left: 220px;
+    top: 5px;
+    transform: translateY(-50%);
+    max-width: 10%;
+    max-height: 10%;
+    z-index: 2;
+
+}
+
+.wing-img2 {
+     transition: filter 0.3s;
+    max-width: 10%;
+    max-height: 10%;
+    transform-origin: right center;
+    animation: wing-flap-left 5s ease-in-out infinite;
+    position: relative;
+    }
+
+
+.book-cover .title:hover .swirl-img {
+    filter: blur(8px);
+    opacity: 0.65;
+}
+
+.book-cover .title:hover h2 {
+    filter: blur(8px);
+}
+
+.book-cover .title:hover ~ .cover-image img:not(.body-img):not(.wing-img):not(.wing-img2) {
+    filter: blur(8px);
+}
+.book-cover .title:hover ~ .magic-trail,
+.book-cover .title:hover ~ .spark-trail,
+.book-cover .title:hover ~ .broom-img {
+    filter: none !important;
+    animation: broom-shake 0.2s infinite linear;
+}
+.book-cover .title h1 {
+    filter: none !important;
+}
+.cover-image .body-img,
+.cover-image .wing-img,
+.cover-image .wing-img2 {
+    filter: none !important;
+}
+
+@keyframes broom-shake {
+    0% { transform: translateX(0) rotate(0deg); }
+    20% { transform: translateX(-8px) rotate(-8deg); }
+    40% { transform: translateX(8px) rotate(8deg); }
+    60% { transform: translateX(-8px) rotate(-8deg); }
+    80% { transform: translateX(8px) rotate(8deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes wing-flap {
+    0% { transform: rotate(-10deg) translateY(-1px); }
+    25% { transform: rotate(-18deg) translateY(-15px); }
+    50%  { transform: rotate(-10deg) translateY(-1px); }
+    75%  { transform: rotate(-18deg) translateY(-15px); }
+    100% { transform: rotate(-10deg) translateY(-1px); }
+}
+@keyframes wing-flap-left {
+    0%   { transform: rotate(-8deg) translateY(1px); }
+    25%  { transform: rotate(-15deg) translateY(-15px); }
+    50%  { transform: rotate(-8deg) translateY(1px); }
+    75%  { transform: rotate(-15deg) translateY(-15px); }
+    100% { transform: rotate(-8deg) translateY(1px); }
+}
